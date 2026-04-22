@@ -1,0 +1,248 @@
+[
+  {
+    "acronym": "H-",
+    "fullName": "Hold/Working Storage Variable",
+    "description": "Temporary holding variables used for intermediate calculations in WORKING-STORAGE SECTION. These variables store computed values during payment processing (e.g., H-LOS = Hold Length of Stay, H-SSOT = Hold Short Stay Outlier Threshold).",
+    "patternMatch": "^H-.*"
+  },
+  {
+    "acronym": "B-",
+    "fullName": "Bill Data Variable",
+    "description": "Variables from the bill record passed from the calling program in LINKAGE SECTION. Contains patient and claim information (e.g., B-PROVIDER-NO = Bill Provider Number, B-DISCHARGE-DATE = Bill Discharge Date, B-DRG-CODE = Bill DRG Code).",
+    "patternMatch": "^B-.*"
+  },
+  {
+    "acronym": "P-NEW-",
+    "fullName": "Provider Specific File Variable",
+    "description": "Variables from the Provider Specific File (PSF) record in LINKAGE SECTION. Contains provider-specific data like rates, ratios, and facility information (e.g., P-NEW-FAC-SPEC-RATE = Provider Facility Specific Rate, P-NEW-PROVIDER-NO = Provider Number).",
+    "patternMatch": "^P-NEW-.*"
+  },
+  {
+    "acronym": "W-",
+    "fullName": "Wage Index Variable",
+    "description": "Variables from the wage index record in LINKAGE SECTION. Contains geographic wage adjustment data (e.g., W-MSA = Wage Index MSA Code, W-WAGE-INDEX1 = Wage Index Value 1).",
+    "patternMatch": "^W-.*"
+  },
+  {
+    "acronym": "PPS-",
+    "fullName": "Prospective Payment System Variable",
+    "description": "Variables related to the Prospective Payment System calculations and results. These are output variables passed back to the calling program (e.g., PPS-RTC = PPS Return Code, PPS-FINAL-PAY-AMT = PPS Final Payment Amount, PPS-WAGE-INDEX = PPS Wage Index).",
+    "patternMatch": "^PPS-.*"
+  },
+  {
+    "acronym": "WS-",
+    "fullName": "Working Storage Flag",
+    "description": "Working storage flag variables used for program control flow and decision logic (e.g., WS-PRIMARY-PMT-TYPE = Working Storage Primary Payment Type).",
+    "patternMatch": "^WS-.*"
+  },
+  {
+    "acronym": "SSOT",
+    "fullName": "Short Stay Outlier Threshold",
+    "description": "The threshold value used to determine if a claim qualifies as a short stay outlier. Calculated as (Average LOS / 6) * 5.",
+    "patternMatch": ".*SSOT.*"
+  },
+  {
+    "acronym": "RTC",
+    "fullName": "Return Code",
+    "description": "Return code indicating how the bill was paid (00-49) or why it was not paid (50-99). Values 00-19 indicate various payment scenarios including normal DRG, short stay, and blended payments with/without outliers.",
+    "patternMatch": ".*RTC.*"
+  },
+  {
+    "acronym": "LOS",
+    "fullName": "Length of Stay",
+    "description": "The number of days a patient stayed in the hospital. Used in payment calculations and short stay determinations.",
+    "patternMatch": ".*LOS.*"
+  },
+  {
+    "acronym": "DRG",
+    "fullName": "Diagnosis Related Group",
+    "description": "A patient classification system that categorizes hospital cases into groups for payment purposes. LTC-DRG refers to Long-Term Care Hospital DRG, MS-DRG refers to Medicare Severity DRG.",
+    "patternMatch": ".*DRG.*"
+  },
+  {
+    "acronym": "MSA",
+    "fullName": "Metropolitan Statistical Area",
+    "description": "Geographic area code used for wage index adjustments. Replaced by CBSA (Core Based Statistical Area) in later versions.",
+    "patternMatch": ".*MSA.*"
+  },
+  {
+    "acronym": "CBSA",
+    "fullName": "Core Based Statistical Area",
+    "description": "Geographic area code used for wage index adjustments. Replaced MSA starting in later fiscal years.",
+    "patternMatch": ".*CBSA.*"
+  },
+  {
+    "acronym": "COLA",
+    "fullName": "Cost of Living Adjustment",
+    "description": "Geographic adjustment factor for cost of living differences. Applies to Alaska and Hawaii (state codes 02 and 12), set to 1.000 for all other states.",
+    "patternMatch": ".*COLA.*"
+  },
+  {
+    "acronym": "IME",
+    "fullName": "Indirect Medical Education",
+    "description": "Adjustment factor for teaching hospitals based on intern-to-bed ratio. Compensates for higher costs associated with medical education programs.",
+    "patternMatch": ".*IME.*"
+  },
+  {
+    "acronym": "DSH",
+    "fullName": "Disproportionate Share Hospital",
+    "description": "Additional payment for hospitals serving a disproportionate share of low-income patients. Based on SSI ratio and Medicaid ratio.",
+    "patternMatch": ".*DSH.*"
+  },
+  {
+    "acronym": "GAF",
+    "fullName": "Geographic Adjustment Factor",
+    "description": "Factor used to adjust capital payments based on geographic location. Calculated as wage index * 0.6848 (or similar factor depending on fiscal year).",
+    "patternMatch": ".*GAF.*"
+  },
+  {
+    "acronym": "SSI",
+    "fullName": "Supplemental Security Income",
+    "description": "Ratio of Medicare patient days for patients receiving Supplemental Security Income to total Medicare patient days. Used in DSH calculations.",
+    "patternMatch": ".*SSI.*"
+  },
+  {
+    "acronym": "COT",
+    "fullName": "Cost Outlier Threshold",
+    "description": "Indicator or threshold for high-cost outlier cases. When 'Y', indicates the claim qualifies for additional outlier payments.",
+    "patternMatch": ".*COT.*"
+  },
+  {
+    "acronym": "BDGT-NEUT",
+    "fullName": "Budget Neutrality",
+    "description": "Adjustment factor to ensure payment changes are budget neutral. Applied to maintain overall program spending levels.",
+    "patternMatch": ".*BDGT.*NEUT.*"
+  },
+  {
+    "acronym": "FAC-SPEC-RATE",
+    "fullName": "Facility Specific Rate",
+    "description": "Provider-specific payment rate used during transition/blend years. Represents the hospital's historical cost-based rate.",
+    "patternMatch": ".*FAC.*SPEC.*RATE.*"
+  },
+  {
+    "acronym": "STD-FED-RATE",
+    "fullName": "Standard Federal Rate",
+    "description": "The base federal payment rate for LTCH PPS. Varies by fiscal year and quality reporting status (full update vs. reduced update).",
+    "patternMatch": ".*STD.*FED.*RATE.*"
+  },
+  {
+    "acronym": "BLEND",
+    "fullName": "Blend Factor/Year",
+    "description": "Transition period factor blending facility-specific rates with federal rates. Blend years 1-5 represent different percentage mixes (e.g., Year 1 = 80% facility/20% federal).",
+    "patternMatch": ".*BLEND.*"
+  },
+  {
+    "acronym": "IPPS",
+    "fullName": "Inpatient Prospective Payment System",
+    "description": "The standard Medicare payment system for acute care hospitals. Used for site-neutral payment calculations and short-stay outlier provisions.",
+    "patternMatch": ".*IPPS.*"
+  },
+  {
+    "acronym": "LTCH",
+    "fullName": "Long-Term Care Hospital",
+    "description": "Hospitals that specialize in treating patients with serious medical conditions requiring longer hospital stays (average 25+ days).",
+    "patternMatch": ".*LTCH.*"
+  },
+  {
+    "acronym": "SNT",
+    "fullName": "Site Neutral",
+    "description": "Payment methodology where certain LTCH cases are paid at IPPS-comparable rates rather than LTCH PPS rates. Applies to cases not meeting discharge criteria.",
+    "patternMatch": ".*SNT.*"
+  },
+  {
+    "acronym": "STD",
+    "fullName": "Standard",
+    "description": "Standard LTCH PPS payment rate (as opposed to site-neutral rates). Used for cases meeting LTCH discharge criteria.",
+    "patternMatch": ".*STD.*"
+  },
+  {
+    "acronym": "HCO",
+    "fullName": "High Cost Outlier",
+    "description": "Additional payment for extraordinarily high-cost cases. Triggered when costs exceed the outlier threshold (fixed-loss amount plus payment).",
+    "patternMatch": ".*HCO.*"
+  },
+  {
+    "acronym": "SSO",
+    "fullName": "Short Stay Outlier",
+    "description": "Special payment provision for cases with length of stay less than 5/6 of the average LOS. Multiple calculation methods determine the lowest payment.",
+    "patternMatch": ".*SSO.*"
+  },
+  {
+    "acronym": "OPER",
+    "fullName": "Operating",
+    "description": "Operating costs/payments (as opposed to capital costs). Includes routine care, ancillary services, and other operating expenses.",
+    "patternMatch": ".*OPER.*"
+  },
+  {
+    "acronym": "CAPI",
+    "fullName": "Capital",
+    "description": "Capital costs/payments related to buildings, equipment, and other capital assets. Calculated separately from operating payments.",
+    "patternMatch": ".*CAPI.*"
+  },
+  {
+    "acronym": "NAT",
+    "fullName": "National",
+    "description": "National-level rates or percentages (as opposed to Puerto Rico-specific rates). Applies to the 50 states, DC, and territories except Puerto Rico.",
+    "patternMatch": ".*NAT.*"
+  },
+  {
+    "acronym": "PR",
+    "fullName": "Puerto Rico",
+    "description": "Puerto Rico-specific rates, percentages, or calculations. Puerto Rico has separate payment formulas that blend federal and territory-specific rates.",
+    "patternMatch": ".*-PR-.*"
+  },
+  {
+    "acronym": "LUGAR",
+    "fullName": "Lugar Amendment",
+    "description": "Indicator for hospitals qualifying for special wage index treatment under the Lugar Amendment. Allows rural hospitals to use urban wage index.",
+    "patternMatch": ".*LUGAR.*"
+  },
+  {
+    "acronym": "NPI",
+    "fullName": "National Provider Identifier",
+    "description": "Unique 10-digit identification number for healthcare providers. Used to identify the billing provider.",
+    "patternMatch": ".*NPI.*"
+  },
+  {
+    "acronym": "FY-BEGIN",
+    "fullName": "Fiscal Year Begin Date",
+    "description": "The start date of the provider's fiscal year. Used to determine which blend percentage applies during transition periods.",
+    "patternMatch": ".*FY.*BEGIN.*"
+  },
+  {
+    "acronym": "DISCHG",
+    "fullName": "Discharge",
+    "description": "The date the patient was discharged from the hospital. Used to determine which fiscal year rates and rules apply.",
+    "patternMatch": ".*DISCHG.*"
+  },
+  {
+    "acronym": "COV",
+    "fullName": "Covered",
+    "description": "Medicare-covered days, charges, or other covered amounts. Excludes non-covered services and lifetime reserve days.",
+    "patternMatch": ".*COV.*"
+  },
+  {
+    "acronym": "LTR",
+    "fullName": "Lifetime Reserve",
+    "description": "Lifetime reserve days - a one-time benefit of 60 additional hospital days that Medicare beneficiaries can use when hospitalization exceeds 90 days.",
+    "patternMatch": ".*LTR.*"
+  },
+  {
+    "acronym": "REG",
+    "fullName": "Regular",
+    "description": "Regular benefit days (as opposed to lifetime reserve days). The standard Medicare hospital benefit covers up to 90 days per benefit period.",
+    "patternMatch": ".*REG.*"
+  },
+  {
+    "acronym": "SUPP-WI",
+    "fullName": "Supplemental Wage Index",
+    "description": "Supplemental wage index field used for special wage index adjustments. Used to implement wage index caps or floors as specified by policy.",
+    "patternMatch": ".*SUPP.*WI.*"
+  },
+  {
+    "acronym": "VENT",
+    "fullName": "Ventilator",
+    "description": "Indicator for mechanical ventilation services. ICD-10 code 5A1955Z indicates ventilator use, which affects site-neutral payment determinations.",
+    "patternMatch": ".*VENT.*"
+  }
+]
