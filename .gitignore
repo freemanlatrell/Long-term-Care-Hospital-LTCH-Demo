@@ -1,0 +1,5 @@
+# GnuCOBOL build artifacts
+build/
+*.so
+*.o
+*.lst
