@@ -1,3 +1,5 @@
+# Bob Z Extension - Local settings and generated files
+.bobz/
 # GnuCOBOL build artifacts
 build/
 *.so
